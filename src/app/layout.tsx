@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Literata, Plus_Jakarta_Sans } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-svh flex-col">
         {children}
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );

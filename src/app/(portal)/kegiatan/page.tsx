@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Masthead } from "@/components/masthead";
-import { AgendaStrips } from "@/components/agenda-strips";
+import { AgendaList } from "@/components/agenda-list";
 import { getKegiatan } from "@/lib/api";
 import { rentang } from "@/lib/format";
 import { foto } from "@/lib/images";
@@ -33,11 +33,12 @@ export default async function KegiatanPage() {
         ]}
         catatan={<p>Saring menurut jenjang penyelenggara: pusat, wilayah, daerah atau cabang.</p>}
       />
-      <AgendaStrips
+      <AgendaList
         items={urut}
         rentang={urut.map((k) => rentang(k.tanggalMulai, k.tanggalSelesai))}
         judul="Semua agenda"
       />
+      <div className="pb-[var(--section)]" />
     </>
   );
 }

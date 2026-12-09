@@ -1,8 +1,6 @@
 import { HeroBoard } from "@/components/home/hero-board";
-import { StatsLedger } from "@/components/home/stats-ledger";
-import { NewsDeck } from "@/components/home/news-deck";
-import { AgendaStrips } from "@/components/agenda-strips";
-import { AboutDropCap, BidangField, ContactBand, JoinStrip } from "@/components/home/sections";
+import { AboutBrief, BidangField, JoinStrip, NewsCards, StatsBand } from "@/components/home/sections";
+import { AgendaList } from "@/components/agenda-list";
 import { getBerita, getBidangGarapan, getKegiatan, getStatistik } from "@/lib/api";
 import { rentang, tanggal } from "@/lib/format";
 
@@ -13,24 +11,23 @@ export default async function Beranda() {
     getKegiatan(),
     getBidangGarapan(),
   ]);
-  const deck = berita.slice(0, 6);
+  const terbaru = berita.slice(0, 3);
 
   return (
     <>
       <HeroBoard stat={stat} />
-      <StatsLedger stat={stat} />
-      <NewsDeck items={deck} total={berita.length} tanggal={deck.map((b) => tanggal(b.tanggal))} />
-      <AgendaStrips
+      <NewsCards items={terbaru} tanggal={terbaru.map((b) => tanggal(b.tanggal))} />
+      <AgendaList
         items={kegiatan}
         rentang={kegiatan.map((k) => rentang(k.tanggalMulai, k.tanggalSelesai))}
         mode="akan-datang"
-        judul="Agenda"
+        batas={4}
         tautanSemua
       />
-      <AboutDropCap />
+      <StatsBand stat={stat} />
+      <AboutBrief />
       <BidangField bidang={bidang} />
       <JoinStrip />
-      <ContactBand />
     </>
   );
 }

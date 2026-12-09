@@ -1,33 +1,34 @@
 @import "tailwindcss";
 
 /* ───────────── Token ─────────────
-   Arah: "laporan cetak" — kertas putih, tinta hitam, satu aksen mint,
-   dan halaman penuh warna (abu, hijau jam'iyyah, jingga). */
+   Skala ringkas untuk pengguna ibu-ibu: huruf isi sans-serif 17px yang jelas,
+   judul serif Literata, tombol dan area sentuh minimal 44px.
+   Warna: putih, tinta hitam-hijau, hijau jam'iyyah, aksen mint, jingga. */
 :root {
   --bg: #ffffff;
   --surface: #f1f3f0;
+  --surface-2: #e6ebe6;
   --ink: #0b0f0c;
-  --muted: #535b55;
+  --muted: #4b544e;
   --accent: #a7ff9c;
   --accent-ink: #0b0f0c;
   --field-grey: #c9ccc8;
   --field-green: #0d4a30;
   --field-green-ink: #ffffff;
   --field-orange: #ff6831;
-  --deck-1: #e3ece5;
-  --deck-2: #d2e2d6;
-  --deck-3: #c0d6c6;
+  --danger: #b42318;
+  --warn-bg: #fff1c2;
 
   --m: clamp(16px, 2.2vw, 32px); /* margin halaman */
-  --gap: 8px; /* celah papan */
-  --axis: 41.6667%; /* garis sumbu: kolom 6 dari 12 */
-  --section: clamp(96px, 12vw, 200px);
+  --gap: 8px;
+  --section: clamp(48px, 6vw, 88px);
+  --radius: 12px;
 
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-body: clamp(1.0625rem, 1.02rem + 0.25vw, 1.25rem);
-  --step-lead: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
-  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
-  --step-display: clamp(4.25rem, 1rem + 9vw, 10rem);
+  --step-small: 0.875rem;
+  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --step-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --step-head: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  --step-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -35,18 +36,23 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-field-grey: var(--field-grey);
   --color-field-green: var(--field-green);
   --color-field-orange: var(--field-orange);
+  --color-danger: var(--danger);
+  --color-warn-bg: var(--warn-bg);
   --font-serif: var(--font-literata);
+  --font-sans: var(--font-jakarta);
   --text-small: var(--step-small);
   --text-body: var(--step-body);
   --text-lead: var(--step-lead);
   --text-head: var(--step-head);
   --text-display: var(--step-display);
+  --radius-box: var(--radius);
 }
 
 /* ───────────── Dasar ───────────── */
@@ -57,10 +63,9 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-literata), Georgia, serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: var(--step-body);
   line-height: 1.6;
-  font-feature-settings: "lnum" 1;
 }
 ::selection {
   background: var(--accent);
@@ -76,22 +81,29 @@ body {
 
 @layer components {
   .display {
+    font-family: var(--font-literata), Georgia, serif;
     font-size: var(--step-display);
     font-weight: 500;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
   }
   .head {
+    font-family: var(--font-literata), Georgia, serif;
     font-size: var(--step-head);
     font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     text-wrap: balance;
+  }
+  .title {
+    font-size: var(--step-lead);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
   .lead {
     font-size: var(--step-lead);
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    line-height: 1.45;
   }
   .small {
     font-size: var(--step-small);
@@ -100,22 +112,26 @@ body {
   .num {
     font-variant-numeric: tabular-nums lining-nums;
   }
-  .measure {
-    max-width: 38ch;
-  }
 
-  /* Bingkai halaman: satu pasang margin di semua lebar. */
+  /* Bingkai halaman */
   .frame {
     padding-inline: var(--m);
   }
-  /* Grid 12 kolom dengan sumbu di kolom 6. */
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--m);
+  }
+
+  /* Grid 12 kolom: judul di kiri, isi mulai kolom 5 */
   .grid12 {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(12px, 2vw, 32px);
   }
   .on-axis {
-    grid-column: 6 / -1;
+    grid-column: 5 / -1;
   }
   .side {
     grid-column: 1 / 5;
@@ -132,7 +148,6 @@ body {
     }
   }
 
-  /* Tautan teks */
   .link {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
@@ -142,25 +157,19 @@ body {
   .link:hover {
     text-decoration-thickness: 3px;
   }
-  .bar-link {
-    text-decoration: underline;
-    text-decoration-thickness: 4px;
-    text-underline-offset: 6px;
-    transition: text-underline-offset 200ms var(--ease-out);
-  }
-  .bar-link:hover {
-    text-underline-offset: 10px;
-  }
 
-  /* Tombol: datar, sudut persegi, satu warna. */
+  /* Tombol: besar, jelas, mudah disentuh */
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.6em;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 48px;
+    padding: 0.7em 1.25em;
+    border-radius: 999px;
     background: var(--accent);
     color: var(--accent-ink);
-    font-weight: 600;
-    padding: 0.85em 1.25em;
+    font-weight: 700;
     transition:
       transform 160ms var(--ease-out),
       background-color 160ms var(--ease-out);
@@ -171,21 +180,82 @@ body {
   .btn:active {
     transform: translateY(1px) scale(0.98);
   }
+  .btn-dark {
+    background: var(--field-green);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: #0a3a26;
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+  }
 
-  /* Foto: satu perlakuan — hitam putih. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5em 1.1em;
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 600;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .chip:hover {
+    background: var(--surface-2);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--field-green);
+    color: #fff;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: var(--step-small);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65em 0.9em;
+    border: 2px solid var(--field-grey);
+    border-radius: var(--radius);
+    background: #fff;
+    font-size: var(--step-body);
+  }
+  .field:focus {
+    border-color: var(--field-green);
+    outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    outline-offset: 0;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  /* Foto: satu perlakuan */
   .photo {
     filter: grayscale(1) contrast(1.05);
   }
 }
 
-/* ───────────── Gerak ───────────── */
+/* ───────────── Gerak: tenang dan singkat ───────────── */
 .js .rv {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(14px);
   transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 80ms);
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
 }
 .js .rv.in {
   opacity: 1;
@@ -194,12 +264,11 @@ body {
 
 .shutter {
   overflow: hidden;
+  animation: shutter-open 0.9s var(--ease-out) both;
 }
-.shutter > img {
-  animation: shutter-scale 1.6s var(--ease-out) both;
-}
-.shutter {
-  animation: shutter-open 1.1s var(--ease-out) both;
+.shutter > img,
+.shutter img {
+  animation: shutter-scale 1.3s var(--ease-out) both;
 }
 @keyframes shutter-open {
   from {
@@ -211,37 +280,24 @@ body {
 }
 @keyframes shutter-scale {
   from {
-    transform: scale(1.12);
+    transform: scale(1.08);
   }
   to {
     transform: scale(1);
   }
 }
 
-.drift {
-  animation: drift 24s ease-in-out 1.6s infinite alternate;
-}
-@keyframes drift {
-  from {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
-  }
-}
-
 .lift {
-  transition: transform 220ms var(--ease-out);
+  transition: transform 200ms var(--ease-out);
 }
 .lift:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
-
 .zoom img {
-  transition: transform 600ms var(--ease-out);
+  transition: transform 500ms var(--ease-out);
 }
 .zoom:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -255,7 +311,7 @@ body {
   }
   .shutter,
   .shutter > img,
-  .drift {
+  .shutter img {
     animation: none;
   }
   .lift:hover,

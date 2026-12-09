@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import credits from "../../../public/img/credits.json";
+import credits from "../../../../public/img/credits.json";
 
 export const metadata: Metadata = {
   title: "Kredit foto",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function KreditPage() {
   return (
-    <section aria-labelledby="judul" className="frame grid12 gap-y-10 pb-[var(--section)] pt-[calc(var(--section)*0.6)]">
-      <h1 id="judul" className="display rv col-span-full max-md:text-[16vw]">
+    <section aria-labelledby="judul" className="wrap grid12 gap-y-10 pb-[var(--section)] pt-[calc(var(--section)*0.6)]">
+      <h1 id="judul" className="display rv col-span-full">
         Kredit
       </h1>
       <div className="side">

@@ -37,16 +37,20 @@ export default async function JenjangPage() {
         ]}
       />
 
-      <section aria-labelledby="h-tingkat" className="on-dark frame bg-field-green py-[var(--section)] text-white">
+      <section aria-labelledby="h-tingkat" className="wrap pt-[var(--section)]">
         <h2 id="h-tingkat" className="head">
           Empat tingkat pimpinan
         </h2>
-        <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-4">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {tingkat.map((t, i) => (
-            <li key={t.nama} className="rv" style={{ "--i": i } as React.CSSProperties}>
-              <p className="num text-[clamp(3.5rem,7vw,7rem)] font-medium leading-none tracking-[-0.04em]">{t.n}</p>
-              <p className="mt-4 text-lead font-medium">{t.nama}</p>
-              <p className="mt-2 text-body leading-normal">{t.uraian}</p>
+            <li
+              key={t.nama}
+              className={`rv rounded-[var(--radius)] p-5 ${i === 3 ? "on-dark bg-field-green text-white" : "bg-surface"}`}
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <p className="num font-serif text-[2.25rem] font-semibold leading-none">{t.n}</p>
+              <p className="mt-2 font-bold">{t.nama}</p>
+              <p className="mt-1 small opacity-85">{t.uraian}</p>
             </li>
           ))}
         </ul>

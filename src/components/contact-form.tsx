@@ -13,7 +13,7 @@ export function ContactForm({ email }: { email: string }) {
 
   const href = `mailto:${email}?subject=${encodeURIComponent(`[${perihal}] dari ${nama || "pengunjung situs"}`)}&body=${encodeURIComponent(pesan)}`;
 
-  const field = "mt-2 w-full border-0 border-b-[3px] border-ink bg-surface px-4 py-3 text-body focus:bg-white focus:outline-none";
+  const field = "field mt-2";
 
   return (
     <form

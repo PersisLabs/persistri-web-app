@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { Literata } from "next/font/google";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { Literata, Plus_Jakarta_Sans } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 import "./globals.css";
 
 const literata = Literata({
   variable: "--font-literata",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["500", "600"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -18,12 +21,12 @@ export const metadata: Metadata = {
     template: "%s · Persistri",
   },
   description:
-    "Persatuan Islam Istri (Persistri): gerakan dakwah muslimah Persatuan Islam. Berita, agenda kegiatan, dan jaringan pimpinan wilayah, daerah dan cabang.",
+    "Persatuan Islam Istri (Persistri): gerakan dakwah muslimah Persatuan Islam. Berita, agenda kegiatan, jaringan cabang, dan sistem data anggota.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${literata.variable} antialiased`} suppressHydrationWarning>
+    <html lang="id" className={`${literata.variable} ${jakarta.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Animasi masuk hanya aktif bila JavaScript berjalan; tanpa JS konten tetap tampil. */}
         <script
@@ -32,18 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-svh flex flex-col">
-        <a
-          href="#isi"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2"
-        >
-          Lompat ke isi
-        </a>
-        <SiteHeader />
-        <main id="isi" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+      <body className="flex min-h-svh flex-col">
+        {children}
         <RevealObserver />
       </body>
     </html>

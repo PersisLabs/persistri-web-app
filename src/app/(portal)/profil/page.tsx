@@ -40,15 +40,15 @@ export default async function ProfilPage() {
         catatan={<p>Berdiri di Bandung pada 1936.</p>}
       />
 
-      <section aria-labelledby="h-visi" className="frame grid12 gap-y-8 py-[var(--section)]">
+      <section aria-labelledby="h-visi" className="wrap grid12 gap-y-8 py-[var(--section)]">
         <h2 id="h-visi" className="head side rv">
           Visi dan misi
         </h2>
         <div className="on-axis">
-          <p className="rv text-lead leading-[1.2] tracking-[-0.01em]">
+          <p className="rv lead font-semibold">
             Terwujudnya muslimah dan keluarga yang berpegang teguh pada Al-Qur&apos;an dan As-Sunnah.
           </p>
-          <ol className="mt-12 list-decimal space-y-5 pl-6 marker:font-semibold">
+          <ol className="mt-6 list-decimal space-y-5 pl-6 marker:font-semibold">
             {misi.map((m, i) => (
               <li key={m} className="rv max-w-[52ch] pl-2" style={{ "--i": i } as React.CSSProperties}>
                 {m}
@@ -58,12 +58,12 @@ export default async function ProfilPage() {
         </div>
       </section>
 
-      <section aria-labelledby="h-pengurus" className="frame grid12 gap-y-10 bg-surface py-[var(--section)]">
+      <section aria-labelledby="h-pengurus" className="wrap grid12 gap-y-10 py-[var(--section)]">
         <div className="side">
           <h2 id="h-pengurus" className="head rv">
             Pengurus pusat
           </h2>
-          <p className="rv mt-6 max-w-[30ch]" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="rv mt-4 max-w-[30ch]" style={{ "--i": 1 } as React.CSSProperties}>
             {stat.pengurusPusat} pengurus menjalankan amanah masa jihad ini. Di bawah ini pimpinan harian dan ketua bidang.
           </p>
         </div>
@@ -81,7 +81,7 @@ export default async function ProfilPage() {
           </thead>
           <tbody>
             {pengurus.map((p) => (
-              <tr key={p.jabatan} className="even:bg-white">
+              <tr key={p.jabatan} className="even:bg-surface">
                 <td className="py-4 pl-3 pr-6 align-top">{p.jabatan}</td>
                 <th scope="row" className="py-4 text-body font-medium">
                   {p.nama}
@@ -94,19 +94,19 @@ export default async function ProfilPage() {
 
       <BidangField bidang={bidang} />
 
-      <section aria-labelledby="h-legal" className="frame grid12 gap-y-8 py-[var(--section)]">
+      <section aria-labelledby="h-legal" className="wrap grid12 gap-y-8 py-[var(--section)]">
         <h2 id="h-legal" className="head side rv">
           Legalitas
         </h2>
         <div className="on-axis grid gap-10 sm:grid-cols-2">
           <div className="rv">
-            <p className="text-lead font-medium">Badan hukum</p>
+            <p className="title">Badan hukum</p>
             <p className="mt-2">
               Terdaftar sebagai perkumpulan berbadan hukum. Nomor SK dan masa berlaku ditampilkan dari data resmi sekretariat.
             </p>
           </div>
           <div className="rv" style={{ "--i": 1 } as React.CSSProperties}>
-            <p className="text-lead font-medium">Sekretariat</p>
+            <p className="title">Sekretariat</p>
             <p className="mt-2">Jl. Kalipah Apo No. 145/22, Karanganyar, Astanaanyar, Kota Bandung 40241.</p>
           </div>
         </div>

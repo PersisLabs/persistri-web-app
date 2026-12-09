@@ -3,6 +3,7 @@ import { Masthead } from "@/components/masthead";
 import { ContactForm } from "@/components/contact-form";
 import { kontak } from "@/lib/api";
 import { foto } from "@/lib/images";
+import { IconChat, IconPin } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Kontak",
@@ -24,9 +25,9 @@ export default function KontakPage() {
         catatan={<p>{kontak.jam}</p>}
       />
 
-      <section aria-labelledby="h-alamat" className="frame grid12 gap-y-12 pb-[var(--section)]">
+      <section aria-labelledby="h-alamat" className="wrap grid12 gap-y-12 py-[var(--section)]">
         <div className="rv side space-y-8">
-          <h2 id="h-alamat" className="text-lead font-medium tracking-[-0.015em]">
+          <h2 id="h-alamat" className="head">
             Sekretariat
           </h2>
           <address className="not-italic">
@@ -59,18 +60,23 @@ export default function KontakPage() {
               </li>
             ))}
           </ul>
+          <div className="flex flex-wrap gap-3">
+          <a className="btn" href={kontak.whatsappHref}>
+            <IconChat className="size-5" /> Chat WhatsApp
+          </a>
           <a
-            className="btn"
+            className="btn btn-ghost"
             href="https://www.google.com/maps/search/?api=1&query=Jl.+Kalipah+Apo+No.+145+Bandung"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Buka di peta
+            <IconPin className="size-5" /> Buka di peta
           </a>
+          </div>
         </div>
         <div className="rv on-axis" style={{ "--i": 1 } as React.CSSProperties}>
-          <h2 className="text-lead font-medium tracking-[-0.015em]">Kirim pesan</h2>
-          <p className="mb-8 mt-2 max-w-[48ch]">Pesan untuk cabang atau wilayah akan kami teruskan ke pimpinan yang bersangkutan.</p>
+          <h2 className="head">Kirim pesan</h2>
+          <p className="mb-6 mt-2 max-w-[48ch]">Pesan untuk cabang atau wilayah akan kami teruskan ke pimpinan yang bersangkutan.</p>
           <ContactForm email={kontak.email} />
         </div>
       </section>

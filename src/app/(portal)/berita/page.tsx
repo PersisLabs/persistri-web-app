@@ -34,25 +34,25 @@ export default async function BeritaPage() {
 
       <BeritaIndex items={berita} tanggal={tgl} />
 
-      <section aria-labelledby="h-populer" className="on-dark frame grid12 gap-y-10 bg-ink py-[var(--section)] text-white">
-        <h2 id="h-populer" className="head side">
-          Terpopuler
-        </h2>
-        <ol className="on-axis space-y-14">
-          {populer.map((b, i) => (
-            <li key={b.slug} className="rv grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] items-baseline gap-6 max-md:grid-cols-1 max-md:gap-1" style={{ "--i": i } as React.CSSProperties}>
-              <p className="num text-right text-head font-medium leading-none tracking-[-0.03em] max-md:text-left">
-                {angka(b.dibaca)}
-              </p>
-              <p className="text-body leading-snug">
-                <Link href={`/berita/${b.slug}`} className="link">
-                  {b.judul}
-                </Link>
-                <span className="mt-1 block text-small text-[#c9ccc8]">kali dibaca · {tgl[b.slug]}</span>
-              </p>
-            </li>
-          ))}
-        </ol>
+      <section aria-labelledby="h-populer" className="wrap pb-[var(--section)]">
+        <div className="rounded-[var(--radius)] bg-field-green p-6 text-white on-dark sm:p-8">
+          <h2 id="h-populer" className="head">
+            Paling banyak dibaca
+          </h2>
+          <ol className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2">
+            {populer.map((b, i) => (
+              <li key={b.slug} className="rv flex gap-4" style={{ "--i": i } as React.CSSProperties}>
+                <span className="num w-16 shrink-0 font-serif text-[1.5rem] font-semibold leading-tight">{angka(b.dibaca)}</span>
+                <span>
+                  <Link href={`/berita/${b.slug}`} className="font-semibold underline-offset-4 hover:underline">
+                    {b.judul}
+                  </Link>
+                  <span className="block small text-white/80">kali dibaca · {tgl[b.slug]}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </>
   );

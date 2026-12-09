@@ -1,33 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Persistri Web App
 
-## Getting Started
+Frontend portal **Persatuan Islam Istri (Persistri)**, dibangun dengan Next.js 16 (App Router, Cache Components) dan Tailwind CSS 4.
+Saat ini semua data masih **dummy**; backend Spring Boot menyusul.
 
-This project uses [Bun](https://bun.sh) as its package manager.
+## Menjalankan
 
-Install dependencies, then run the development server:
+Project ini memakai [Bun](https://bun.sh) sebagai package manager.
 
 ```bash
 bun install
-bun dev
+bun dev          # http://localhost:3000
+bun run build    # build produksi
+bun run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Halaman
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Rute | Isi |
+| --- | --- |
+| `/` | Beranda: papan hero, statistik jenjang, kabar terbaru, agenda, tentang, bidang garapan, ajakan bergabung, kontak |
+| `/berita` | Daftar berita + saring kategori (Event, Jamiyyah, News, PAUD, Hobi) + terpopuler |
+| `/berita/[slug]` | Detail berita + berita lainnya |
+| `/kegiatan` | Agenda kegiatan + saring jenjang (Pusat, Wilayah, Daerah, Cabang) |
+| `/jenjang` | Empat tingkat pimpinan + pencari cabang per kota/provinsi |
+| `/profil` | Visi-misi, pengurus pusat, bidang garapan, legalitas |
+| `/kontak` | Alamat sekretariat + formulir (sementara membuka email) |
+| `/kredit` | Sumber dan lisensi foto/video |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur data
 
-## Learn More
+```
+src/lib/types.ts   # DTO: Berita, Kegiatan, PimpinanWilayah, Pengurus, BidangGarapan, Statistik
+src/lib/dummy.ts   # data dummy (nama pengurus fiktif)
+src/lib/api.ts     # lapisan akses data ("use cache"), pindah ke REST bila API_BASE_URL di-set
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Kontrak API (untuk backend Spring Boot)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `API_BASE_URL` di `.env.local` (mis. `API_BASE_URL=http://localhost:8080`). Frontend lalu memanggil endpoint berikut
+dan mengharapkan JSON dengan bentuk persis seperti tipe di `src/lib/types.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Method | Endpoint | Respons |
+| --- | --- | --- |
+| GET | `/api/v1/berita` | `Berita[]`, urut tanggal terbaru |
+| GET | `/api/v1/berita/{slug}` | `Berita` atau `404` |
+| GET | `/api/v1/kegiatan` | `Kegiatan[]` |
+| GET | `/api/v1/wilayah` | `PimpinanWilayah[]` (berisi `daerah[]` dengan `jumlahCabang`) |
+| GET | `/api/v1/pengurus-pusat` | `Pengurus[]` |
+| GET | `/api/v1/bidang-garapan` | `BidangGarapan[]` |
+| GET | `/api/v1/statistik` | `Statistik` |
 
-## Deploy on Vercel
+Catatan:
+- Tanggal memakai format ISO `yyyy-MM-dd` (`LocalDate` di Java).
+- `Kegiatan.akses` bernilai `"TERBUKA"` atau `"ANGGOTA"`; `Kegiatan.jenjang` dan `Berita.kategori` mengikuti union type di `types.ts`.
+- Data di-cache (`cacheLife("hours")` / `"days"`) dengan tag `berita`, `kegiatan`, `wilayah`, `pengurus`, `statistik`,
+  sehingga nanti bisa di-revalidate lewat `revalidateTag` dari webhook backend.
+- Formulir kontak sementara membuka `mailto:`; ganti dengan `POST /api/v1/pesan` setelah backend siap.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Yang harus diganti sebelum rilis
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Semua isi di `src/lib/dummy.ts`: nama pengurus (fiktif), sebaran daerah/cabang, isi berita, agenda.
+- Email `sekretariat@persistri.or.id` (dummy), visi-misi dan teks legalitas di `/profil`, tahun berdiri 1936 (mohon dikonfirmasi).
+- Foto di `public/img/` adalah foto suasana berlisensi terbuka (Wikimedia Commons), bukan dokumentasi Persistri. Ganti dengan
+  dokumentasi resmi; kredit tercatat di `public/img/credits.json` dan tampil di `/kredit`.

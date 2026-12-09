@@ -74,3 +74,54 @@ export interface Statistik {
   cabang: number;
   paud: number;
 }
+
+/* ───────────── SIM anggota ───────────── */
+
+export type StatusAnggota = "Aktif" | "Calon" | "Tidak aktif";
+
+/** Bulan dalam format "2026-12". */
+export type Bulan = string;
+
+export interface Anggota {
+  /** Nomor induk anggota, mis. "3273-01-0007". */
+  nia: string;
+  nama: string;
+  /** Jabatan di cabang, bila ada. */
+  jabatan?: string;
+  status: StatusAnggota;
+  cabang: string;
+  daerah: string;
+  wilayah: string;
+  kelurahan: string;
+  tanggalLahir: string;
+  telepon: string;
+  /** Tanggal masuk anggota (ISO). */
+  bergabung: string;
+  /** Bulan-bulan yang iurannya sudah lunas pada tahun berjalan. */
+  iuranLunas: Bulan[];
+  /** Kehadiran pengajian pekanan: hadir dari sekian pertemuan terakhir. */
+  hadir: number;
+  pertemuan: number;
+}
+
+/** Cakupan pengurus yang sedang masuk ke SIM. */
+export interface CakupanSim {
+  jenjang: "Daerah";
+  nama: string;
+  wilayah: string;
+  /** Bulan berjalan, mis. "2026-12". */
+  periode: Bulan;
+  /** Iuran per anggota per bulan, rupiah. */
+  iuranBulanan: number;
+  cabang: string[];
+}
+
+/** Data formulir pendaftaran anggota baru (POST /api/v1/anggota). */
+export interface AnggotaBaru {
+  nama: string;
+  tanggalLahir: string;
+  telepon: string;
+  cabang: string;
+  kelurahan: string;
+  status: Exclude<StatusAnggota, "Tidak aktif">;
+}

@@ -242,6 +242,51 @@ body {
     border-color: var(--danger);
   }
 
+  /* ───── SIM: layar kerja ─────
+     Hijau penuh hanya untuk tanda kecil (tombol utama, batang data, ikon aktif);
+     hijau pucat untuk area (baris nav aktif, lencana, trek progres). */
+  .sim {
+    --sim-ground: #f5f8f5;
+    --sim-border: #e1e7e2;
+    --sim-rule: #e9eee9;
+    --tint-50: #eef6f0;
+    --tint-100: #d9ecdf;
+    --tint-200: #b7d9c1;
+    background: var(--sim-ground);
+    font-size: 1rem;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--sim-border);
+    border-radius: var(--radius);
+  }
+  .sim-h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .sim-h2 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .rule-rows > * + * {
+    border-top: 1px solid var(--sim-rule);
+  }
+  .pill-ok {
+    background: var(--tint-100);
+    color: #0b3d27;
+  }
+  .pill-warn {
+    background: #fde7d9;
+    color: #8a2c06;
+  }
+  .pill-mute {
+    background: #eceeec;
+    color: #3d443f;
+  }
+
   /* Foto: satu perlakuan */
   .photo {
     filter: grayscale(1) contrast(1.05);

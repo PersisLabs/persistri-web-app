@@ -8,8 +8,11 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import * as dummy from "./dummy";
+import * as dummyAnggota from "./dummy-anggota";
 import type {
+  Anggota,
   Berita,
+  CakupanSim,
   BidangGarapan,
   Kegiatan,
   Pengurus,
@@ -92,3 +95,28 @@ export async function getStatistik(): Promise<Statistik> {
 }
 
 export const kontak = dummy.kontak;
+
+/* ───────────── SIM anggota ─────────────
+   Nanti dilindungi login: backend mengembalikan hanya anggota dalam cakupan
+   pengurus yang masuk (pusat, wilayah, daerah, atau cabang). */
+
+export async function getCakupanSim(): Promise<CakupanSim> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("anggota");
+  return get("/sim/cakupan", () => dummyAnggota.cakupan);
+}
+
+export async function getAnggota(): Promise<Anggota[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("anggota");
+  return get("/anggota", () => dummyAnggota.anggota);
+}
+
+export async function getAnggotaByNia(nia: string): Promise<Anggota | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("anggota", `anggota-${nia}`);
+  return get(`/anggota/${encodeURIComponent(nia)}`, () => dummyAnggota.anggota.find((a) => a.nia === nia) ?? null);
+}

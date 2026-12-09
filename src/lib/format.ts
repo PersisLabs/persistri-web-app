@@ -39,3 +39,23 @@ export function rentang(mulai: string, selesai?: string) {
 }
 
 export const angka = (n: number) => n.toLocaleString("id-ID");
+
+/** "Rp10.000" */
+export function rupiah(n: number) {
+  return `Rp${n.toLocaleString("id-ID")}`;
+}
+
+const bulanPendek = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+/** "2026-12" → "Desember 2026"; pendek → "Des" */
+export function namaBulan(b: string, pendek = false) {
+  const [y, m] = b.split("-").map(Number);
+  return pendek ? bulanPendek[m - 1] : `${bulan[m - 1]} ${y}`;
+}
+
+/** Umur dalam tahun pada tanggal acuan (ISO). */
+export function umur(lahir: string, acuan: string) {
+  const [y1, m1, d1] = lahir.split("-").map(Number);
+  const [y2, m2, d2] = acuan.split("-").map(Number);
+  return y2 - y1 - (m2 < m1 || (m2 === m1 && d2 < d1) ? 1 : 0);
+}
